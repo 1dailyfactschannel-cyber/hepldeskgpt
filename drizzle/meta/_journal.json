@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797552000000,
+      "tag": "0000_helpdesk",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797552600000,
+      "tag": "0001_calendar_major",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797553200000,
+      "tag": "0002_access_control",
+      "breakpoints": true
+    }
+  ]
+}

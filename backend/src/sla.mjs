@@ -1,0 +1,4 @@
+import {addBusinessMinutes} from './calendar.mjs';
+const hours={'Критический':[0.25,4],'Высокий':[1,8],'Средний':[4,24],'Низкий':[8,72]};
+export function deadlines(t){const [response,resolution]=hours[t.priority];const start=Date.parse(t.created);if(t.calendar&&t.priority!=='Критический')return {responseDue:addBusinessMinutes(start,response*60,t.calendar),resolutionDue:addBusinessMinutes(start,resolution*60,t.calendar)};return {responseDue:new Date(start+response*3600000).toISOString(),resolutionDue:new Date(start+resolution*3600000).toISOString()};}
+export function sla(t,now=Date.now()){const d=deadlines(t);return {...d,responseBreached:Date.parse(t.firstResponse||new Date(now))>Date.parse(d.responseDue),resolutionBreached:Date.parse(t.resolvedAt||new Date(now))>Date.parse(d.resolutionDue)};}

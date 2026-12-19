@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {create} from './public/domain.js';test('new incident',()=>assert.equal(create({subject:'Test',description:'Test',type:'Инцидент'},1).status,'Новая'));test('reject invalid',()=>assert.throws(()=>create({},1)));

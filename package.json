@@ -1,0 +1,14 @@
+{
+  "name": "helpdesk-service-platform",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node --test tests/*.test.js backend/domain.test.js backend/src/*.test.mjs",
+    "start": "npm run build && node server/local.js",
+    "dev": "npm run build && node server/local.js",
+    "bootstrap": "node server/bootstrap.js"
+  }
+}
